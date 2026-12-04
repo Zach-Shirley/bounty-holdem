@@ -548,3 +548,10 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
 }
 
 @media (max-width: 600px) { .tb-info { display: flex; } .tb-info > span:not(.haul-pill) { display: none; } .haul-pill { font-size: 11px; white-space: nowrap; } }
+
+/* Phone: keep the hero hole cards readable above the name plate */
+@media (max-width: 600px) {
+  .seat.hero .hole { margin-bottom: -2px; }
+  .seat .hole { margin-bottom: -6px; }
+  .seat.hero .pos-badge { position: static; }
+}
