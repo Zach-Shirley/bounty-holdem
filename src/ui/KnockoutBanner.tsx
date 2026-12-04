@@ -12,7 +12,7 @@ export function KnockoutBanner({ knockouts, names, hand }: { knockouts: Knockout
           <div className="ko-line"><b>{names(k.victim)}</b> is out</div>
           <div className="ko-pay">
             {k.knockers.map((id) => (
-              <span key={id}><b>{names(id)}</b> collects <em>{chips(k.cash[id])}</em> cash, head +{chips(k.headAdded[id])}</span>
+              <span key={id}><b>{names(id)}</b> {names(id) === 'You' ? 'collect' : 'collects'} <em>{chips(k.cash[id])}</em> cash, head +{chips(k.headAdded[id])}</span>
             ))}
           </div>
           <div className="ko-coins" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} style={{ left: `${(i * 29 + 7) % 100}%`, animationDelay: `${(i % 6) * 90}ms` }} />)}</div>

@@ -546,3 +546,5 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
   input[type=range] { height: 32px; }
   .side { height: auto; max-height: none; }
 }
+
+@media (max-width: 600px) { .tb-info { display: flex; } .tb-info > span:not(.haul-pill) { display: none; } .haul-pill { font-size: 11px; white-space: nowrap; } }

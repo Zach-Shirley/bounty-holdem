@@ -382,7 +382,7 @@ export class LocalTable {
       this.status = 'game-over';
       if (heads) {
         const got = championCollects(heads, left[0].id);
-        if (got > 0) s.events.push({ t: 'note', text: `${left[0].name} collects the ${got} still on their own head` });
+        if (got > 0) s.events.push({ t: 'note', text: `${left[0].name} ${left[0].name === 'You' ? 'collect' : 'collects'} the ${got} still on their own head` });
       }
     } else if (!humansLeft) {
       this.status = 'game-over';
