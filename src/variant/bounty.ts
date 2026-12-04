@@ -108,7 +108,8 @@ export function huntValue(view: BotContext['view']): number {
  */
 export function bountyDecide(ctx: BotContext, fallback: (c: BotContext) => PlayerAction): PlayerAction {
   const { view } = ctx;
-  const hunt = huntValue(view);
+  // Easy bots under-weigh the prize; hard bots chase it hard.
+  const hunt = huntValue(view) * ({ easy: 0.5, medium: 1, hard: 1.5 }[ctx.difficulty] ?? 1);
   if (hunt <= 0 || !view.legal) return fallback(ctx);
   const bb = view.config.bigBlind;
   const facing = view.legal.callAmount > 0;
