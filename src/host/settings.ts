@@ -41,7 +41,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   smallBlind: 5,
   bigBlind: 10,
   blindsUp: true,
-  handsPerLevel: 10,
+  handsPerLevel: 6,
 };
 
 export const DEFAULT_PREFS: Preferences = { speed: 1, sound: true, fourColor: false, autoDeal: true };
