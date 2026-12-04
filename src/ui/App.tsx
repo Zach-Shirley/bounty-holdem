@@ -8,6 +8,8 @@ import { DecisionPanel, PassScreen } from './Decision';
 import { chips } from './format';
 import { Setup } from './Setup';
 import { SidePanel } from './SidePanel';
+import { useHistory } from './stats';
+import { Tutorial, tutorialSeen } from './Tutorial';
 import { setSoundEnabled, sfx } from './sound';
 import { Table, ordinal } from './Table';
 
@@ -38,6 +40,8 @@ function useSnapshot(table: LocalTable): Snapshot {
 function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => void; onRestart: (s: GameSettings) => void }) {
   const snap = useSnapshot(table);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen());
+  const history = useHistory(snap);
   const { view } = snap;
   useSounds(snap);
 
@@ -59,6 +63,7 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
           {snap.carry > 0 && <span className="carry-pill">Next pot <b>{chips(snap.carry)}</b></span>}
         </div>
         <div className="tb-actions">
+          <button className="icon-btn" aria-label="How to play" onClick={() => setTutorialOpen(true)}>?</button>
           <button className="icon-btn" onClick={() => setSettingsOpen(true)}>Settings</button>
           <button className="icon-btn" onClick={onQuit}>Menu</button>
         </div>
@@ -77,11 +82,12 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
             )}
           </div>
         </div>
-        <SidePanel snap={snap} />
+        <SidePanel snap={snap} history={history} />
       </div>
 
       {passName && snap.passTo && <PassScreen name={passName} onReveal={() => table.reveal(snap.passTo!)} />}
       {snap.status === 'game-over' && <GameOver snap={snap} onAgain={() => onRestart(snap.settings)} onMenu={onQuit} />}
+      {tutorialOpen && <Tutorial onClose={() => setTutorialOpen(false)} />}
       {settingsOpen && <SettingsModal prefs={snap.prefs} onChange={(p) => table.setPrefs(p)} onClose={() => setSettingsOpen(false)} />}
     </div>
   );
@@ -188,6 +194,10 @@ function useSounds(snap: Snapshot) {
     setSoundEnabled(snap.prefs.sound);
     const p = prev.current;
     prev.current = snap;
+    if (p && p.status !== 'game-over' && snap.status === 'game-over') {
+      const hs = snap.players.filter((x) => x.isHuman);
+      (hs.length === 1 && snap.winnerId === hs[0].id ? sfx.fanfare : sfx.lose)();
+    }
     const v = snap.view;
     if (!p || !v) return;
     const pv = p.view;
@@ -198,8 +208,9 @@ function useSounds(snap: Snapshot) {
       else if (e.t === 'action') {
         if (e.type === 'fold') sfx.fold();
         else if (e.type === 'check') sfx.check();
+        else if (e.allIn) sfx.allin();
         else sfx.chips();
-      } else if (e.t === 'award' && e.id === snap.viewerId) sfx.win();
+      } else if (e.t === 'award' && e.id === snap.viewerId) (e.amount >= v.config.bigBlind * 20 ? sfx.bigwin : sfx.win)();
       else if (e.t === 'reveal') sfx.turn();
       else if (e.t === 'note' && e.text.includes('is knocked out')) sfx.knockout();
     }
