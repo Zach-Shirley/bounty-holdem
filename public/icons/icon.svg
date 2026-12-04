@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#7a1426"/><stop offset="0.6" stop-color="#2a060d"/><stop offset="1" stop-color="#0b0507"/></radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e6e8"/></linearGradient>
+    <radialGradient id="gold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.55" stop-color="#f0c36a"/><stop offset="1" stop-color="#a8741f"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="rotate(-10 256 280)"><rect x="124" y="116" width="196" height="268" rx="26" fill="url(#card)"/><text x="150" y="184" font-family="Arial" font-weight="800" font-size="64" fill="#171717">K</text></g>
+  <g transform="rotate(12 300 300)"><rect x="210" y="140" width="196" height="268" rx="26" fill="url(#card)"/><text x="236" y="208" font-family="Arial" font-weight="800" font-size="64" fill="#d11a36">A</text></g>
+  <circle cx="330" cy="330" r="92" fill="#1a0509" fill-opacity="0.82" stroke="url(#gold)" stroke-width="14"/>
+  <circle cx="330" cy="330" r="52" fill="none" stroke="url(#gold)" stroke-width="12"/>
+  <circle cx="330" cy="330" r="14" fill="#ff3d57"/>
+  <path d="M330 214v52M330 394v-52M214 330h52M394 330h-52" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+</svg>
