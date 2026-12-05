@@ -574,3 +574,12 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
 .tut-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
 .tut-dots i.on { background: var(--gold); }
 .tut .modal-foot { align-items: center; }
+
+/* Bounty board */
+.bboard h3 { margin: 4px 0 6px; }
+.bb-row { display: grid; grid-template-columns: 1fr 44px 56px 56px; gap: 6px; font-size: 12.5px; padding: 5px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); margin-bottom: 3px; align-items: center; }
+.bb-row.bb-head { background: none; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.bb-row.me { border: 1px solid rgba(226, 59, 78, 0.45); }
+.bb-row.out { opacity: 0.45; }
+.bb-row b { color: var(--gold); text-align: right; } .bb-row span:not(.bb-name) { text-align: right; }
+.bb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

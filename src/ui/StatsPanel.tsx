@@ -1,6 +1,7 @@
 import type { Snapshot } from '../host/table';
 import { chips } from './format';
 import type { HandRecord } from './stats';
+import { BountyBoard } from './BountyBoard';
 
 function signed(n: number) {
   return `${n > 0 ? '+' : n < 0 ? '−' : ''}${chips(Math.abs(n))}`;
@@ -9,11 +10,12 @@ function signed(n: number) {
 export function StatsPanel({ snap, history }: { snap: Snapshot; history: HandRecord[] }) {
   const humans = snap.players.filter((p) => p.isHuman);
   const hero = humans.length === 1 ? humans[0] : null;
-  if (history.length === 0) return <div className="muted">Stats and hand history appear after the first hand finishes.</div>;
+  if (history.length === 0) return <div className="stats"><BountyBoard snap={snap} history={history} /><div className="muted">Stats and hand history appear after the first hand finishes.</div></div>;
   const ids = hero ? [hero.id] : humans.map((p) => p.id);
   const label = (id: string) => (hero ? 'You' : snap.players.find((p) => p.id === id)?.name ?? id);
   return (
     <div className="stats">
+      <BountyBoard snap={snap} history={history} />
       {ids.map((id) => {
         const played = history.length;
         const wins = history.filter((h) => h.won[id]).length;

@@ -11,6 +11,8 @@ export interface HandRecord {
   /** Players who folded this hand. */
   folded: string[];
   pot: number;
+  /** Knockouts landed this hand, by the players who landed them. */
+  kos?: Record<string, number>;
 }
 
 interface Stored { history: HandRecord[]; last: { hand: number; stacks: Record<string, number> } | null }
@@ -41,8 +43,10 @@ export function useHistory(snap: Snapshot): HandRecord[] {
         if (!cur || e.amount > cur.amount) won[e.id] = { amount: e.amount, description: e.description ?? cur?.description };
       } else if (e.t === 'action' && e.type === 'fold') folded.push(e.id);
     }
+    const kos: Record<string, number> = {};
+    if (snap.knockoutHand === v.handNumber) for (const ko of snap.knockouts) for (const id of ko.knockers) kos[id] = (kos[id] ?? 0) + 1;
     last.current = { hand: v.handNumber, stacks };
-    const rec: HandRecord = { hand: v.handNumber, net, won, folded, pot };
+    const rec: HandRecord = { hand: v.handNumber, net, won, folded, pot, kos };
     setHistory((h) => {
       const next = [...h, rec].slice(-200);
       saveJSON(KEY, { history: next, last: last.current } satisfies Stored);

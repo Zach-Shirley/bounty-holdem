@@ -27,6 +27,11 @@ Every bot sees the bounties. When it covers a player who already has chips in th
 - The knockers of a player are the winners of the pots that player could have won; several knockers split the bounty evenly (any odd chip goes to the first).
 - A game also ends when every human is out, so you aren't left watching bots.
 
+## Extras
+
+- **Bounty board:** the Stats tab ranks every player by the head on their shoulders and the haul they have banked, with a knockout count.
+- **Stats tab:** your win rate, net chips and a hand-by-hand history, kept across reloads.
+
 ## Verification
 
 - `npm test`: starter tests plus 18 for this variant: single and progressive knockouts, chopped pots and odd bounties, side pots, two busts on one hand, the champion collecting their head, the bot pricing a hunt, and a full table played to the end with the bounty pool checked after every hand.
