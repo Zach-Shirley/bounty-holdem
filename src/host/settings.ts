@@ -15,6 +15,8 @@ export interface GameSettings {
   /** Raise the blinds every `handsPerLevel` hands. */
   blindsUp: boolean;
   handsPerLevel: number;
+  /** Share of the starting stack put on each head (bounty variants): 0.2, 0.4 or 0.8. Missing in old saves = 0.4. */
+  bountyPct?: number;
 }
 
 export interface Preferences {
@@ -42,6 +44,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   bigBlind: 10,
   blindsUp: true,
   handsPerLevel: 6,
+  bountyPct: 0.4,
 };
 
 export const DEFAULT_PREFS: Preferences = { speed: 1, sound: true, fourColor: false, autoDeal: true };

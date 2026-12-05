@@ -583,3 +583,7 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
 .bb-row.out { opacity: 0.45; }
 .bb-row b { color: var(--gold); text-align: right; } .bb-row span:not(.bb-name) { text-align: right; }
 .bb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.bounty-size { margin-bottom: 12px; }
+.bounty-blurb { display: block; color: var(--muted); font-size: 12px; margin-top: -4px; }
+@media (max-width: 600px) { .bounty-tag { margin-top: 1px; max-width: 78px; overflow: hidden; text-overflow: ellipsis; } .bet .chip-cols { zoom: 0.85; } }

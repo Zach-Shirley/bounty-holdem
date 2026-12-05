@@ -23,9 +23,18 @@ export interface Knockout {
   headAdded: Record<string, number>;
 }
 
-/** The starting bounty: 40% of the starting stack, in 5s. */
-export function startingHead(startingStack: number): number {
-  return Math.max(5, Math.round((startingStack * 0.4) / 5) * 5);
+/** Bounty size presets: share of the starting stack put on each head. */
+export const BOUNTY_SIZES = [
+  { id: 'small', label: 'Small', pct: 0.2, blurb: 'Heads worth 20% of a stack. Chips matter more than hunting.' },
+  { id: 'standard', label: 'Standard', pct: 0.4, blurb: 'Heads worth 40% of a stack. Balanced.' },
+  { id: 'huge', label: 'Huge', pct: 0.8, blurb: 'Heads worth 80% of a stack. Everyone is a target.' },
+] as const;
+export const DEFAULT_BOUNTY_PCT = 0.4;
+
+/** The starting bounty: `pct` (default 40%) of the starting stack, in 5s. */
+export function startingHead(startingStack: number, pct: number = DEFAULT_BOUNTY_PCT): number {
+  const p = Number.isFinite(pct) && pct > 0 ? pct : DEFAULT_BOUNTY_PCT;
+  return Math.max(5, Math.round((startingStack * p) / 5) * 5);
 }
 
 /** The cash part of a bounty (the rest goes on the knocker's head). */

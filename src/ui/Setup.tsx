@@ -3,6 +3,7 @@ import type { Difficulty } from '../bots/bot';
 import { savedSession } from '../host/table';
 import { botName, defaultSeats, type GameSettings, type SeatSetup } from '../host/settings';
 import { VARIANT } from '../variant';
+import { BOUNTY_SIZES } from '../variant/bounty';
 import { NumberField } from './NumberField';
 
 const LEVELS: { id: Difficulty; label: string }[] = [
@@ -109,6 +110,20 @@ export function Setup({ initial, onStart, onResume }: {
             <small>every {s.handsPerLevel} hands, so games finish</small>
           </label>
         </div>
+
+        {VARIANT.bounties && (
+          <div className="bounty-size">
+            <div className="seat-count">
+              <span>Bounty size</span>
+              <div className="seg">
+                {BOUNTY_SIZES.map((o) => (
+                  <button key={o.id} className={Math.abs((s.bountyPct ?? 0.4) - o.pct) < 0.001 ? 'on' : ''} onClick={() => setS({ ...s, bountyPct: o.pct })}>{o.label}</button>
+                ))}
+              </div>
+            </div>
+            <small className="bounty-blurb">{(BOUNTY_SIZES.find((o) => Math.abs((s.bountyPct ?? 0.4) - o.pct) < 0.001) ?? BOUNTY_SIZES[1]).blurb}</small>
+          </div>
+        )}
 
         <div className="setup-actions">
           {canResume && <button className="btn ghost" onClick={onResume}>Resume last game</button>}

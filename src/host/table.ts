@@ -119,7 +119,7 @@ export class LocalTable {
       personality: s.kind === 'bot' ? styles[seat % styles.length] : null,
       busted: false,
       finish: null,
-      bounty: this.variant.bounties ? startingHead(this.settings.startingStack) : 0,
+      bounty: this.variant.bounties ? startingHead(this.settings.startingStack, this.settings.bountyPct) : 0,
       cash: 0,
     }));
     const n = this.players.length;
