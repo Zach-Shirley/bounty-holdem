@@ -29,6 +29,7 @@ Every bot sees the bounties. When it covers a player who already has chips in th
 
 ## Extras
 
+- **Bounty size:** pick Small (20% of a stack), Standard (40%) or Huge (80%) heads on the setup screen.
 - **Bounty board:** the Stats tab ranks every player by the head on their shoulders and the haul they have banked, with a knockout count.
 - **Stats tab:** your win rate, net chips and a hand-by-hand history, kept across reloads.
 

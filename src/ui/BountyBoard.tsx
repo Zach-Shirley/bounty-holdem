@@ -12,7 +12,7 @@ export function BountyBoard({ snap, history }: { snap: Snapshot; history: HandRe
   return (
     <div className="bboard">
       <h3>Bounty board</h3>
-      <div className="bb-row bb-head"><span>Player</span><span>KOs</span><span>Head</span><span>Haul</span></div>
+      <div className="bb-row bb-head"><span className="bb-name">Player</span><span>KOs</span><span>Head</span><span>Haul</span></div>
       {rows.map(({ p, head, haul, ko, out }, i) => (
         <div key={p.id} className={`bb-row ${out ? 'out' : ''} ${p.isHuman ? 'me' : ''}`}>
           <span className="bb-name">{i === 0 && head + haul > rows[1].head + rows[1].haul ? '👑 ' : ''}{p.isHuman && solo ? 'You' : p.name}</span>
