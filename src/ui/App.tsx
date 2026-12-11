@@ -65,7 +65,7 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
           <span>Hand <b>#{view?.handNumber ?? 0}</b></span>
           <span>Blinds <b>{snap.blinds.sb}/{snap.blinds.bb}</b></span>
           {snap.settings.blindsUp && <span>Up in <b>{snap.handsUntilLevel}</b></span>}
-          {VARIANT.bounties && me && <span className="haul-pill">Haul <b>{chips(me.cash)}</b> · Head <b>{chips(me.bounty)}</b></span>}
+          {VARIANT.bounties && me && <span className="haul-pill"><span>Haul <b>{chips(me.cash)}</b></span><span className="haul-sep"> · </span><span>Head <b>{chips(me.bounty)}</b></span></span>}
           {snap.carry > 0 && <span className="carry-pill">Next pot <b>{chips(snap.carry)}</b></span>}
         </div>
         <div className="tb-actions">

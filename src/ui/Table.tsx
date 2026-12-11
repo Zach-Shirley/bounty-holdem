@@ -23,7 +23,7 @@ function geometry(n: number, narrow: boolean): SeatGeom[] {
     // above or below it or they hide the first and last community cards.
     if (narrow && Math.abs(c) > 0.5) {
       const upper = s < 0.15;
-      g.y = upper ? Math.min(g.y, 21) : Math.max(g.y, 78);
+      g.y = upper ? Math.min(g.y, 21) : Math.max(g.y, 81);
       g.by = upper ? g.y + 1 : g.y - 3;
       g.bx = c < 0 ? 36 : 64;
     }
