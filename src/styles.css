@@ -611,3 +611,9 @@ html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparen
   .winner-banner .wb-row { justify-content: center; }
   .winner-banner .wb-note:not(.carry) { display: none; }
 }
+
+/* Short desktop windows: keep your own cards clear of the name plate */
+@media (min-width: 601px) and (max-height: 860px) {
+  .seat.hero .hole { margin-bottom: -2px; }
+  .seat.hero .bubble { opacity: 0.9; transform: translateY(4px); }
+}

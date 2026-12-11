@@ -24,8 +24,8 @@ function geometry(n: number, narrow: boolean): SeatGeom[] {
     if (narrow && Math.abs(c) > 0.5) {
       const upper = s < 0.15;
       g.y = upper ? Math.min(g.y, 21) : Math.max(g.y, 78);
-      g.by = upper ? g.y + 10 : g.y - 13;
-      g.bx = c < 0 ? 18 : 82;
+      g.by = upper ? g.y + 1 : g.y - 3;
+      g.bx = c < 0 ? 36 : 64;
     }
     return g;
   });
