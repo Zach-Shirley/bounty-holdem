@@ -63,6 +63,8 @@ interface SavedSession {
   buttonSeat: number;
   handNumber: number;
   carry: number;
+  /** The hand in progress (without the variant's rules, which are functions), so leaving cannot rewind it. */
+  hand?: Omit<HandState, 'rules'> | null;
 }
 
 export function savedSession(): SavedSession | null {
@@ -89,6 +91,7 @@ export class LocalTable {
   private autoDealAt: number | null = null;
   private listeners = new Set<(s: Snapshot) => void>();
   private snapshot!: Snapshot;
+  private destroyed = false;
 
   constructor(settings: GameSettings, opts: { resume?: boolean; variant?: Variant; prefs?: Preferences } = {}) {
     this.variant = opts.variant ?? VARIANT;
@@ -101,10 +104,15 @@ export class LocalTable {
       this.buttonSeat = saved.buttonSeat;
       this.handNumber = saved.handNumber;
       this.carry = saved.carry;
+      if (saved.hand) {
+        this.hand = { ...saved.hand, rules: this.variant.rules };
+        this.status = 'playing';
+      }
     } else {
       this.seatPlayers();
     }
     this.publish();
+    if (this.status === 'playing') this.schedule(this.delay(650));
   }
 
   private seatPlayers() {
@@ -136,6 +144,7 @@ export class LocalTable {
   getSnapshot = () => this.snapshot;
 
   destroy() {
+    this.destroyed = true;
     this.clearTimer();
     this.listeners.clear();
   }
@@ -214,6 +223,7 @@ export class LocalTable {
       knockouts: this.knockouts,
       knockoutHand: this.knockoutHand,
     };
+    if (this.status === 'playing') this.saveSession();
     for (const fn of this.listeners) fn(this.snapshot);
   }
 
@@ -226,7 +236,7 @@ export class LocalTable {
 
   /** Deal the next hand. */
   nextHand() {
-    if (this.status !== 'hand-over') return;
+    if (this.status !== 'hand-over' || this.destroyed) return;
     this.clearTimer();
     this.autoDealAt = null;
     const active = this.players.filter((p) => !p.busted && p.stack > 0);
@@ -417,6 +427,7 @@ export class LocalTable {
     }
     const data: SavedSession = {
       settings: this.settings, players: this.players, buttonSeat: this.buttonSeat, handNumber: this.handNumber, carry: this.carry,
+      hand: this.status === 'playing' && this.hand ? (({ rules: _rules, ...rest }) => rest)(this.hand) : null,
     };
     saveJSON('session', data);
   }
